@@ -27,7 +27,12 @@ function site(source) {
   return out;
 }
 
-async function macApp(arch, source) {
+/** The certificate for handing out Mac apps outside the App Store, if this Mac has one. */
+function developerId() {
+  try { return execFileSync('security', ['find-identity', '-v', '-p', 'codesigning']).toString().match(/"(Developer ID Application: [^"]+)"/)?.[1]; } catch { return undefined; }
+}
+
+async function macApp(arch, source, identity) {
   const { packager } = await import('@electron/packager');
   const dir = tmp(), stage = path.join(dir, 'app');
   fs.mkdirSync(path.join(stage, 'desktop'), { recursive: true });
@@ -37,9 +42,15 @@ async function macApp(arch, source) {
   const [out] = await packager({
     dir: stage, out: path.join(dir, 'out'), name: 'Quillboard', platform: 'darwin', arch, electronVersion: require('electron/package.json').version,
     icon: path.join(root, 'desktop/AppIcon.icns'), appBundleId: 'io.github.fedtried.quillboard', appCategoryType: 'public.app-category.productivity', prune: false, quiet: true,
+    // Signed with the hardened runtime, then scanned by Apple. The login is kept in the keychain under this name (see CONTRIBUTING.md).
+    ...(identity && { osxSign: { identity, optionsForFile: () => ({ hardenedRuntime: true }) }, osxNotarize: { keychainProfile: 'quillboard' } }),
   });
   const app = path.join(out, 'Quillboard.app');
-  run('codesign', '--force', '--deep', '-s', '-', app);
+  if (identity) {
+    run('codesign', '--verify', '--deep', '--strict', app);
+    run('xcrun', 'stapler', 'validate', app);
+    run('spctl', '--assess', '--type', 'execute', '--verbose', app);
+  } else run('codesign', '--force', '--deep', '-s', '-', app);
   return app;
 }
 
@@ -55,13 +66,16 @@ else if (task === 'app') {
   run('ditto', app, target);
   console.log(`Installed ${target}`);
 } else if (task === 'package') {
-  const app = await macApp('universal', false), release = path.join(root, 'release'), disk = path.join(tmp(), 'disk');
+  const identity = developerId();
+  console.log(identity ? `Signing as ${identity}` : 'No Developer ID certificate, so people will see a warning the first time they open the app.');
+  const app = await macApp('universal', false, identity), release = path.join(root, 'release'), disk = path.join(tmp(), 'disk');
   fs.rmSync(release, { recursive: true, force: true });
   fs.mkdirSync(release); fs.mkdirSync(disk);
   run('ditto', app, path.join(disk, 'Quillboard.app'));
   fs.symlinkSync('/Applications', path.join(disk, 'Applications'));
-  fs.copyFileSync(path.join(root, 'desktop/first-time.txt'), path.join(disk, 'First time opening.txt'));
+  if (!identity) fs.copyFileSync(path.join(root, 'desktop/first-time.txt'), path.join(disk, 'First time opening.txt'));
   run('hdiutil', 'create', '-quiet', '-volname', 'Quillboard', '-srcfolder', disk, '-fs', 'HFS+', '-format', 'ULMO', path.join(release, 'Quillboard.dmg'));
+  if (identity) run('codesign', '--timestamp', '-s', identity, path.join(release, 'Quillboard.dmg'));
   run('ditto', '-c', '-k', path.join(root, 'build'), path.join(release, 'quillboard-update.zip'));
   for (const f of fs.readdirSync(release)) console.log(f, (fs.statSync(path.join(release, f)).size / 1e6).toFixed(1), 'MB');
 } else { console.error('Use: site, app or package'); process.exit(1); }

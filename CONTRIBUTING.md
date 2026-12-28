@@ -44,3 +44,13 @@ People keep whole novels in this app, so a few rules matter more than the rest:
 2. If the site now needs something new from `desktop/`, raise `SHELL` in `desktop/updates.cjs`. Older apps will then ask people to download it again.
 3. Run `npm run package`.
 4. Make a GitHub release tagged `v` plus the version, and attach both files from `release/`. Write the notes as a bullet list, because the Updates button shows them.
+
+### Signing
+
+`npm run package` signs the app and sends it to Apple to be scanned if the Mac has a Developer ID certificate. Without one it still works, but people see a warning the first time they open the app.
+
+To set it up once, with a paid Apple developer account:
+
+1. In Xcode, open Settings, then Accounts, then Manage Certificates. Click + and choose **Developer ID Application**.
+2. Make an app-specific password at [account.apple.com](https://account.apple.com).
+3. Run `xcrun notarytool store-credentials quillboard` and answer the questions. Press Return at the first one to use a password.
