@@ -37,13 +37,7 @@ For anyone who just wants to write. It works on any Mac running macOS 13 or newe
 2. Open it and drag Quillboard onto the Applications folder.
 3. Open Quillboard from Applications.
 
-**The first time, your Mac will say it can't check the app.** Apple charges a yearly fee to skip that message, and I haven't paid it. To get past it:
-
-1. Click **Done** on the message, not Move to Bin.
-2. Open **System Settings**, then **Privacy & Security**.
-3. Scroll down to the line about Quillboard and click **Open Anyway**.
-
-You only do that once.
+The first time, your Mac will ask if you're sure, because it came from the internet. Click **Open**.
 
 **Updates.** Click **Updates** on the bookshelf. It shows what's new and installs it. Your books aren't part of the app's files, so an update can't replace them, and a copy of each one is saved first anyway.
 
