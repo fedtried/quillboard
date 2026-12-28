@@ -132,3 +132,27 @@ export function useDebouncedCallback<T extends (...args: any[]) => void>(fn: T, 
     t.current = window.setTimeout(() => fnRef.current(...args), ms);
   }).current;
 }
+
+/** Ask for one line of text. Resolves to null when cancelled. */
+let askListener: ((q: { title: string; initial: string; done: (v: string | null) => void }) => void) | null = null;
+export function askText(title: string, initial = ''): Promise<string | null> {
+  return new Promise((done) => { if (askListener) askListener({ title, initial, done }); else done(null); });
+}
+export function AskHost() {
+  const [q, setQ] = useState<{ title: string; done: (v: string | null) => void } | null>(null);
+  const [value, setValue] = useState('');
+  useEffect(() => {
+    askListener = (next) => { setValue(next.initial); setQ(next); };
+    return () => { askListener = null; };
+  }, []);
+  if (!q) return null;
+  const finish = (v: string | null) => { setQ(null); q.done(v); };
+  return (
+    <Modal title={q.title} onClose={() => finish(null)} footer={<>
+      <button className="btn" onClick={() => finish(null)}>Cancel</button>
+      <button className="btn primary" onClick={() => finish(value.trim())}>OK</button>
+    </>}>
+      <input autoFocus className="input" aria-label={q.title} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); finish(value.trim()); } }} />
+    </Modal>
+  );
+}

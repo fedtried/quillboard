@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useSettings, useApplyTheme } from './shell/useSettings';
-import { ToastHost } from './ui';
+import { AskHost, ToastHost } from './ui';
 import Bookshelf from './bookshelf/Bookshelf';
 import BookLayout from './shell/BookLayout';
 import ManuscriptView from './manuscript/ManuscriptView';
@@ -47,6 +47,7 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
       <ToastHost />
+      <AskHost />
     </>
   );
 }

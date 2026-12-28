@@ -16,7 +16,7 @@ type Format = 'epub' | 'pdf' | 'docx' | 'md' | 'json';
 
 const FORMATS: { id: Format; title: string; desc: string; icon: any; label: string }[] = [
   { id: 'epub', title: 'EPUB', desc: 'Kindle, Apple Books, Kobo', icon: BookOpen, label: 'Export EPUB' },
-  { id: 'pdf', title: 'PDF', desc: 'Print-ready via the browser print dialog', icon: FileText, label: 'Open print preview' },
+  { id: 'pdf', title: 'PDF', desc: 'Opens a print preview you can save as PDF', icon: FileText, label: 'Open print preview' },
   { id: 'docx', title: 'DOCX', desc: 'Word / Google Docs', icon: FileType2, label: 'Export DOCX' },
   { id: 'md', title: 'Markdown', desc: 'One plain-text .md file', icon: FileCode2, label: 'Export Markdown' },
   { id: 'json', title: 'Backup JSON', desc: 'Full book data for re-import', icon: DatabaseBackup, label: 'Download backup' },

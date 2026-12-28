@@ -1,0 +1,14 @@
+Installing Quillboard
+
+1. Drag Quillboard onto the Applications folder.
+2. Open it from Applications.
+
+The first time, your Mac will say it can't check the app for malware. That's
+because Quillboard isn't registered with Apple, which costs money every year.
+To open it anyway:
+
+3. Click Done on that message (not Move to Bin).
+4. Open System Settings, then Privacy & Security.
+5. Scroll down to the message about Quillboard and click Open Anyway.
+
+You only do this once.

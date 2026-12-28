@@ -29,51 +29,55 @@ It leans towards fantasy, because that's what I'm writing, but most of it works 
 | ![Story board](docs/story-board.png) | ![A hand-drawn map with pins](docs/map.jpg) |
 | Move your plot around | Sketch the world and pin your notes to it |
 
-## Try it with a sample book
+## Install it
 
-Import `examples/the-glass-orchard.json` from the bookshelf. It's a small made-up story with characters, a map and a story board, so you can poke around before starting your own.
+For anyone who just wants to write. It works on any Mac running macOS 13 or newer.
 
-## Running it
+1. Download **Quillboard.dmg** from the [latest release](https://github.com/fedtried/quillboard/releases/latest).
+2. Open it and drag Quillboard onto the Applications folder.
+3. Open Quillboard from Applications.
 
-You need Node 22 or newer, and Chrome.
+**The first time, your Mac will say it can't check the app.** Apple charges a yearly fee to skip that message, and I haven't paid it. To get past it:
+
+1. Click **Done** on the message, not Move to Bin.
+2. Open **System Settings**, then **Privacy & Security**.
+3. Scroll down to the line about Quillboard and click **Open Anyway**.
+
+You only do that once.
+
+**Updates.** Click **Updates** on the bookshelf. It shows what's new and installs it. Your books aren't part of the app's files, so an update can't replace them, and a copy of each one is saved first anyway.
+
+**Want a look around first?** Download the [sample book](examples/the-glass-orchard.json) and choose **Import backup** on the bookshelf. It's a small made-up story with characters, a map and a story board.
+
+## Where your writing goes
+
+It stays inside the app, on your computer. There's no account, and nothing is uploaded. The app only goes online when you click Updates.
+
+**Do set up a backup folder.** Click **Backups** on the bookshelf and pick one, ideally a folder that syncs to the cloud. Every change is copied there within seconds, along with a snapshot for each of the last 30 days you worked and a readable Markdown copy of each chapter and note. If your computer dies, that folder is your book.
+
+## Work on it
+
+For anyone who wants to change the code. You need [Node](https://nodejs.org) 22.12 or newer.
 
 ```bash
+git clone https://github.com/fedtried/quillboard.git
+cd quillboard
 npm install
 npm run dev
 ```
 
-Then open http://localhost:5178.
+Then open http://localhost:5178 in Chrome or Edge.
 
-### As a Mac app
+| Command | What it does |
+|---|---|
+| `npm run dev` | Runs it in the browser and reloads as you edit |
+| `npm run desktop` | Runs it as a desktop app, with its own test storage |
+| `npm run app` | Builds the Mac app from your copy and installs it |
+| `npm run package` | Makes the download and update files in `release/` |
 
-```bash
-npm run app
-```
+The browser, the test app and the installed app each keep their own books, so you can't break real ones while you're working. If you installed with `npm run app`, the Updates button pulls the latest code with git and rebuilds it.
 
-This builds `Quillboard.app` and puts it in Applications. It starts its own small local server and opens in a Chrome window, so there's no terminal to keep open. It uses the Python that comes with Apple's command line tools. If you don't have those, run `xcode-select --install`.
-
-### Updating
-
-Click **Updates** on the bookshelf. If there's a new version it shows you what changed, downloads it with `git`, builds it and reopens. Keep the folder you cloned, because that's where updates are built.
-
-Your books aren't part of the app's files, so updating doesn't touch them. A copy of every book is still saved to `~/Library/Application Support/Quillboard/before-update` first, and nothing is installed if that fails. If a new version doesn't build, you stay on the one you have.
-
-The app only goes online when you click that button.
-
-### Changing the code
-
-Run `npm run app` again after you change something. Don't run the dev server and the app at the same time, since they share a port.
-
-## Where your writing goes
-
-Into Chrome's local storage on your computer. There's no account, and nothing is uploaded.
-
-Two things follow from that:
-
-- **Don't change the port.** Browsers store data per address, so a different port means an empty bookshelf. Your books would still be there at the old one.
-- **Set up a backup folder.** Clearing Chrome's site data deletes your books. Click Backups on the bookshelf and pick a folder, ideally one that syncs to the cloud. Every change is copied there within seconds, along with a snapshot for each of the last 30 days you worked and a readable Markdown copy of each chapter and note.
-
-Folder backups need Chrome or Edge. Other browsers can still export a backup file by hand.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the few rules that matter. Ideas and bug reports are just as welcome as code.
 
 ## Finding your way around the code
 
@@ -88,10 +92,10 @@ src/
   guide/        lessons
   export/       EPUB, Word, print, Markdown
   ui/           shared bits
-desktop/        the Mac app wrapper
+desktop/        the Mac app: window, updates, packaging
 ```
 
-It's React and TypeScript, with TipTap for the editor and Dexie over IndexedDB for storage.
+It's React and TypeScript, with TipTap for the editor, Dexie over IndexedDB for storage, and Electron for the app.
 
 If you change the database, add a new version in `src/data/db.ts` and leave the old ones alone. People's books are in there.
 
@@ -100,16 +104,13 @@ If you change the database, add a new version in `src/data/db.ts` and leave the 
 ## Rough edges
 
 - One computer at a time. There's no sync and no phone version.
-- The app wrapper is Mac only. The web version should run anywhere Chrome does.
+- The download is Mac only for now. It's built on Electron, so Windows and Linux should be possible if someone wants to take that on.
+- It's a big download, because it carries its own browser engine.
 - I haven't put the EPUB output through a validator yet, so check it on a real reader before you publish anything.
 
 ## Other tools worth a look
 
 If Quillboard isn't your thing, [Manuskript](https://www.theologeek.ch/manuskript/), [novelWriter](https://novelwriter.io/), [bibisco](https://bibisco.com/) and [Quoll Writer](https://quollwriter.com/) are all open source and have been around much longer.
-
-## Contributing
-
-Ideas, bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 

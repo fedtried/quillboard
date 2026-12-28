@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import type { Editor } from '@tiptap/core';
 import { Camera, X, Plus, ArrowUp, ArrowDown, Lightbulb, LightbulbOff, Bold, Italic, Heading2, Heading3, List, ListOrdered, Quote, Link as LinkIcon } from 'lucide-react';
-import { Dropdown, InlineEdit } from '../ui';
+import { askText, Dropdown, InlineEdit } from '../ui';
 import { editorExtensions } from '../ui/editorExtensions';
 import { updateNote } from '../data/repo';
 import { newId } from '../data/ids';
@@ -65,10 +65,10 @@ export default function NotePage({ note, onEditor }: { note: Note; onEditor: (e:
     r.readAsDataURL(f);
   };
 
-  const setLink = () => {
+  const setLink = async () => {
     if (!editor) return;
     const prev = editor.getAttributes('link').href as string | undefined;
-    const url = window.prompt('Link URL', prev ?? 'https://');
+    const url = await askText('Link URL', prev ?? 'https://');
     if (url === null) return;
     if (url === '') editor.chain().focus().extendMarkRange('link').unsetLink().run();
     else editor.chain().focus().extendMarkRange('link').setLink({ href: url }).run();

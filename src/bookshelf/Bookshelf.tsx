@@ -210,7 +210,7 @@ export default function Bookshelf() {
 
       {showNudge && (
         <div className="bk-nudge" role="status">
-          <span>Your books only live in this browser. Pick a backup folder to save automatically to disk.</span>
+          <span>Your books are only in this app. Pick a backup folder to keep a second copy automatically.</span>
           <button className="btn sm primary" onClick={async () => { try { await chooseBackupFolder(); } catch (e) { toast((e as Error).message); } }}>Choose folder</button>
           <button className="icon-btn" title="Dismiss" aria-label="Dismiss" onClick={dismissNudge}><X size={15} /></button>
         </div>
@@ -221,7 +221,7 @@ export default function Bookshelf() {
           <div className="card bs-empty">
             <BookOpen size={40} strokeWidth={1.5} />
             <h2>Your bookshelf is empty</h2>
-            <p className="muted">Everything you write is stored locally in this browser — export a backup regularly.</p>
+            <p className="muted">Everything you write stays on this computer.</p>
             {newBtn}
           </div>
         ) : (
@@ -254,7 +254,7 @@ export default function Bookshelf() {
         )}
       </main>
 
-      <footer className="bs-footer muted small">Local-first. Your books live in this browser's storage. Use Export backup to keep a copy.</footer>
+      <footer className="bs-footer muted small">Your books stay on this computer. Set up Backups to keep a second copy.</footer>
 
       {backupsOpen && <BackupModal onClose={() => setBackupsOpen(false)} />}
       {modal && <DetailsModal key={modal.book?.id ?? 'new'} book={modal.book} onClose={() => setModal(null)} />}

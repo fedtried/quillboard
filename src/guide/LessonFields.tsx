@@ -67,7 +67,7 @@ export function BoundField({ bookId, lessonId, field, note, onSaved }: { bookId:
   useEffect(() => { if (f.saved) savedCb.current(); }, [f.saved]);
   return (
     <Shell field={field} id={id} saved={f.saved}
-      extra={<Link className="guide-open-note" to={noteHref(bookId, note)} target="_blank" rel="noreferrer" title="Open this note in Planning"><ExternalLink size={11} /> Open note</Link>}>
+      extra={<Link className="guide-open-note" to={noteHref(bookId, note)} title="Open this note in Planning"><ExternalLink size={11} /> Open note</Link>}>
       <Control field={field} id={id} text={f.text} onChange={f.onChange} onFocus={f.onFocus} onBlur={f.onBlur} />
     </Shell>
   );

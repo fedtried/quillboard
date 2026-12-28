@@ -34,7 +34,7 @@ export function buildPrintHtml(book: Book, chapters: Chapter[], opts: ExportOpti
 }
 @media print { .print-btn { display: none; } html { background: none; } }
 `;
-  return `<!DOCTYPE html><html lang="${esc(book.language || 'en')}"><head><meta charset="utf-8"/><title>${esc(book.title || 'Untitled')}</title><style>${bookCss(opts, true)}${preview}</style></head><body>${cover}${title}${body}${emptyNote}${extra.printButton ? '<button class="print-btn" onclick="window.print()">Print / Save as PDF</button>' : ''}</body></html>`;
+  return `<!DOCTYPE html><html lang="${esc(book.language || 'en')}"><head><meta charset="utf-8"/><title>${esc(book.title || 'Untitled')}</title><style>${bookCss(opts, true)}${preview}</style></head><body>${cover}${title}${body}${emptyNote}${extra.printButton ? '<button class="print-btn" type="button">Print / Save as PDF</button>' : ''}</body></html>`;
 }
 
 export function openPrintPreview(book: Book, chapters: Chapter[], opts: ExportOptions): void {
@@ -47,4 +47,5 @@ export function openPrintPreview(book: Book, chapters: Chapter[], opts: ExportOp
   win.document.open();
   win.document.write(html);
   win.document.close();
+  win.document.querySelector<HTMLButtonElement>('.print-btn')?.addEventListener('click', () => win.print());
 }

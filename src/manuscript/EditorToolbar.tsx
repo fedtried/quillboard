@@ -1,3 +1,4 @@
+import { askText } from '../ui';
 import type { ReactNode } from 'react';
 import type { Editor } from '@tiptap/react';
 import { useEditorState } from '@tiptap/react';
@@ -26,9 +27,9 @@ export default function EditorToolbar({ editor, hidden }: { editor: Editor; hidd
     }),
   });
   const c = () => editor.chain().focus();
-  const setLink = () => {
+  const setLink = async () => {
     const prev = (editor.getAttributes('link').href as string | undefined) ?? '';
-    const url = window.prompt('Link URL (leave empty to remove)', prev);
+    const url = await askText('Link URL (leave empty to remove)', prev);
     if (url === null) return;
     if (url.trim() === '') c().extendMarkRange('link').unsetLink().run();
     else c().extendMarkRange('link').setLink({ href: url.trim() }).run();

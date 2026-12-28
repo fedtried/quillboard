@@ -1,4 +1,6 @@
 import { useSyncExternalStore, type ReactNode } from 'react';
+import { flushBackups } from '../data/backup';
+import { desktop } from './desktop';
 
 // Two windows editing the same chapter would overwrite each other, so only one window is active at a time.
 const LOCK = 'quillboard-window';
@@ -26,6 +28,9 @@ async function acquire(steal: boolean, retry = true): Promise<void> {
   }
 }
 if (navigator.locks) void acquire(false);
+
+// When the desktop app closes, take the screen down first: every editor saves its last words as it goes.
+desktop?.onClosing(async () => { set('checking'); await wait(700); flushBackups(); await wait(500); });
 
 export default function SingleWindow({ children }: { children: ReactNode }) {
   const s = useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => state);

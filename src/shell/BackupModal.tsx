@@ -43,9 +43,9 @@ export function BackupModal({ onClose }: { onClose: () => void }) {
   return (
     <Modal title="Backups" onClose={onClose} footer={<button className="btn" onClick={onClose}>Done</button>}>
       <div className="bk">
-        <p>Quillboard keeps your books in this browser. Pick a folder (ideally inside iCloud Drive or Dropbox) and every change is copied there automatically, as a restorable file plus readable Markdown.</p>
+        <p>Quillboard keeps your books on this computer. Pick a folder (ideally inside iCloud Drive or Dropbox) and every change is copied there automatically, as a restorable file plus readable Markdown.</p>
         {!supported && (
-          <div className="bk-notice">Safari and Firefox can't write to folders. Open Quillboard in Chrome or Edge to use automatic backups, or use “Export backup” on each book as a manual fallback.</div>
+          <div className="bk-notice">Safari and Firefox can't write to folders. Use the desktop app, Chrome or Edge for automatic backups, or use “Export backup” on each book as a manual fallback.</div>
         )}
         {supported && (
           <>

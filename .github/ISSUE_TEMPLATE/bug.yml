@@ -23,4 +23,4 @@ body:
     id: setup
     attributes:
       label: Your setup
-      placeholder: macOS 26, Chrome 143, desktop app
+      placeholder: macOS 26, Quillboard 0.1.0

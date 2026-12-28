@@ -13,6 +13,8 @@ npm install
 npm run dev
 ```
 
+If you're changing the desktop app itself, use `npm run desktop`.
+
 Click **Import backup** on the bookshelf and choose `examples/the-glass-orchard.json` to get a book to play with.
 
 Before you open a pull request:
@@ -33,5 +35,12 @@ People keep whole novels in this app, so a few rules matter more than the rest:
 
 - **Database changes only go forward.** Add a new version in `src/data/db.ts`. Never edit an old one.
 - **New tables need backing up.** Add them to export, import, delete and the folder backup, all in `src/data/`.
-- **Don't change port 5178.** The browser ties saved books to the address.
+- **Don't change the app's address.** `app://quillboard` in `desktop/main.cjs` is where saved books belong. A new address means an empty bookshelf. The same goes for port 5178 in the browser.
 - **No outside requests.** Fonts, icons and scripts ship with the app.
+
+## Making a release
+
+1. Change `version` in `package.json` and commit it.
+2. If the site now needs something new from `desktop/`, raise `SHELL` in `desktop/updates.cjs`. Older apps will then ask people to download it again.
+3. Run `npm run package`.
+4. Make a GitHub release tagged `v` plus the version, and attach both files from `release/`. Write the notes as a bullet list, because the Updates button shows them.
