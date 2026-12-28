@@ -74,7 +74,8 @@ input, textarea { background: transparent; border: none; outline: none; }
 ::placeholder { color: var(--fg-faint); }
 
 /* ---------- Shell layout ---------- */
-.shell { display: grid; grid-template-columns: 48px auto 1fr auto; height: 100%; overflow: hidden; }
+/* The row must not grow with its contents, or side panels run off the bottom instead of scrolling. */
+.shell { display: grid; grid-template-columns: 48px auto 1fr auto; grid-template-rows: minmax(0, 1fr); height: 100%; overflow: hidden; }
 .shell.no-sidebar { grid-template-columns: 48px 0 1fr auto; }
 
 .rail {
