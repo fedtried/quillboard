@@ -11,14 +11,14 @@ import { useBook } from '../shell/BookContext';
 import { useSettings } from '../shell/useSettings';
 import { editorExtensions } from '../ui/editorExtensions';
 import { InlineEdit, toast, useDebouncedCallback } from '../ui';
-import PinnedNotesPanel from '../planning/PinnedNotesPanel';
+import NotesPanel from '../planning/NotesPanel';
 import ManuscriptSidebar from './ManuscriptSidebar';
 import EditorToolbar from './EditorToolbar';
 import TocPage from './TocPage';
 import { ChapterMissing, FindPanel, GoalsPanel, InsertPanel, SettingsPanel, TimelinePanel } from './Panels';
 import './manuscript.css';
 
-type PanelKey = 'goals' | 'timeline' | 'find' | 'insert' | 'pinned' | 'settings';
+type PanelKey = 'goals' | 'timeline' | 'find' | 'insert' | 'notes' | 'settings';
 type SaveStatus = 'saved' | 'saving';
 
 const RAIL: { key: PanelKey; title: string; icon: typeof Target }[] = [
@@ -26,7 +26,7 @@ const RAIL: { key: PanelKey; title: string; icon: typeof Target }[] = [
   { key: 'timeline', title: 'Writing timeline', icon: BarChart3 },
   { key: 'find', title: 'Find & replace (Ctrl/Cmd+Shift+F)', icon: Search },
   { key: 'insert', title: 'Insert', icon: Plus },
-  { key: 'pinned', title: 'Pinned notes', icon: Pin },
+  { key: 'notes', title: 'Notes', icon: Pin },
   { key: 'settings', title: 'Editor settings', icon: SettingsIcon },
 ];
 
@@ -177,7 +177,7 @@ export default function ManuscriptView() {
       case 'timeline': setPanel(<TimelinePanel bookId={bookId} onClose={close} />); break;
       case 'find': setPanel(<FindPanel editor={editor} bookId={bookId} chapterId={chapterId} onClose={close} />); break;
       case 'insert': setPanel(<InsertPanel editor={editor} onClose={close} />); break;
-      case 'pinned': setPanel(<PinnedNotesPanel bookId={bookId} onClose={close} />); break;
+      case 'notes': setPanel(<NotesPanel bookId={bookId} onClose={close} />); break;
       case 'settings': setPanel(<SettingsPanel onClose={close} />); break;
     }
   }, [panelKey, editor, book, bookId, chapterId, setPanel]);
