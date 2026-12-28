@@ -75,7 +75,14 @@ else if (task === 'app') {
   fs.symlinkSync('/Applications', path.join(disk, 'Applications'));
   if (!identity) fs.copyFileSync(path.join(root, 'desktop/first-time.txt'), path.join(disk, 'First time opening.txt'));
   run('hdiutil', 'create', '-quiet', '-volname', 'Quillboard', '-srcfolder', disk, '-fs', 'HFS+', '-format', 'ULMO', path.join(release, 'Quillboard.dmg'));
-  if (identity) run('codesign', '--timestamp', '-s', identity, path.join(release, 'Quillboard.dmg'));
+  if (identity) {
+    // The disk image is what people download, so it needs scanning as well as the app inside it.
+    const dmg = path.join(release, 'Quillboard.dmg');
+    run('codesign', '--timestamp', '-s', identity, dmg);
+    run('xcrun', 'notarytool', 'submit', dmg, '--keychain-profile', 'quillboard', '--wait');
+    run('xcrun', 'stapler', 'staple', dmg);
+    run('spctl', '--assess', '--type', 'open', '--context', 'context:primary-signature', '--verbose', dmg);
+  }
   run('ditto', '-c', '-k', path.join(root, 'build'), path.join(release, 'quillboard-update.zip'));
   for (const f of fs.readdirSync(release)) console.log(f, (fs.statSync(path.join(release, f)).size / 1e6).toFixed(1), 'MB');
 } else { console.error('Use: site, app or package'); process.exit(1); }
