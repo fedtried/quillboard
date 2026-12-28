@@ -4,10 +4,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DEST="${1:-/Applications}"; [ -w "$DEST" ] || DEST="$HOME/Applications"
 APP="$DEST/Quillboard.app"
-npm run build
+desktop/install-version.sh
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 B="$T/Quillboard.app/Contents"; mkdir -p "$B/MacOS" "$B/Resources"
-cp -R dist "$B/Resources/site"; cp desktop/server.py "$B/Resources/"
 cp desktop/launcher.sh "$B/MacOS/Quillboard"; chmod +x "$B/MacOS/Quillboard"
 cp desktop/AppIcon.icns "$B/Resources/"
 cat > "$B/Info.plist" <<PLIST
@@ -27,6 +26,7 @@ PLIST
 plutil -lint "$B/Info.plist" >/dev/null
 codesign --force --deep -s - "$T/Quillboard.app" 2>/dev/null
 # Stop an older copy of the server so the new one is used next time.
+pkill -f "Quillboard/current/server.py" || true
 pkill -f "Quillboard.app/Contents/Resources/server.py" || true
 rm -rf "$APP"; cp -R "$T/Quillboard.app" "$APP"
 echo "Installed: $APP"

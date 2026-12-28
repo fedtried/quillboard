@@ -1,6 +1,10 @@
-# Quillboard
+<p align="center"><img src="docs/icon.png" width="128" alt=""></p>
 
-A desktop app for writing a novel, from the first messy notes to a finished ebook.
+<h1 align="center">Quillboard</h1>
+
+<p align="center">A desktop app for writing a novel, from the first messy notes to a finished ebook.</p>
+
+![The writing view, with chapters on the left](docs/writing.png)
 
 I wanted to write a book and didn't want to pay a monthly fee to plan it. Most of the good tools put the planning side behind a subscription and keep your work on their servers. Quillboard keeps everything on your own machine, and nothing is locked.
 
@@ -17,6 +21,17 @@ It leans towards fantasy, because that's what I'm writing, but most of it works 
 **Learning.** A guide with 24 short lessons on plot, character, worldbuilding and magic. Each one ends with a few questions, and most answers go straight into your notes.
 
 **Getting it out.** EPUB, Word, Markdown, and a print layout you can save as a PDF.
+
+| | |
+|---|---|
+| ![Character notes with hints](docs/planning.png) | ![Relationship web](docs/relationships.png) |
+| Every field explains itself | See who loves, owes and betrays whom |
+| ![Story board](docs/story-board.png) | ![A hand-drawn map with pins](docs/map.jpg) |
+| Move your plot around | Sketch the world and pin your notes to it |
+
+## Try it with a sample book
+
+Import `examples/the-glass-orchard.json` from the bookshelf. It's a small made-up story with characters, a map and a story board, so you can poke around before starting your own.
 
 ## Running it
 
@@ -37,11 +52,21 @@ npm run app
 
 This builds `Quillboard.app` and puts it in Applications. It starts its own small local server and opens in a Chrome window, so there's no terminal to keep open. It uses the Python that comes with Apple's command line tools. If you don't have those, run `xcode-select --install`.
 
-Run the same command again whenever you change the code. Don't run the dev server and the app at the same time, since they share a port.
+### Updating
+
+Click **Updates** on the bookshelf. If there's a new version it shows you what changed, downloads it with `git`, builds it and reopens. Keep the folder you cloned, because that's where updates are built.
+
+Your books aren't part of the app's files, so updating doesn't touch them. A copy of every book is still saved to `~/Library/Application Support/Quillboard/before-update` first, and nothing is installed if that fails. If a new version doesn't build, you stay on the one you have.
+
+The app only goes online when you click that button.
+
+### Changing the code
+
+Run `npm run app` again after you change something. Don't run the dev server and the app at the same time, since they share a port.
 
 ## Where your writing goes
 
-Into Chrome's local storage on your computer. There's no account and no server.
+Into Chrome's local storage on your computer. There's no account, and nothing is uploaded.
 
 Two things follow from that:
 
@@ -70,7 +95,7 @@ It's React and TypeScript, with TipTap for the editor and Dexie over IndexedDB f
 
 If you change the database, add a new version in `src/data/db.ts` and leave the old ones alone. People's books are in there.
 
-`npx tsx scripts/export-smoke.mts` makes a test EPUB and Word file, which is handy after touching the export code.
+`npm run test:export` makes a test EPUB and Word file and checks them, which is worth running after touching the export code.
 
 ## Rough edges
 
@@ -78,6 +103,20 @@ If you change the database, add a new version in `src/data/db.ts` and leave the 
 - The app wrapper is Mac only. The web version should run anywhere Chrome does.
 - I haven't put the EPUB output through a validator yet, so check it on a real reader before you publish anything.
 
+## Other tools worth a look
+
+If Quillboard isn't your thing, [Manuskript](https://www.theologeek.ch/manuskript/), [novelWriter](https://novelwriter.io/), [bibisco](https://bibisco.com/) and [Quoll Writer](https://quollwriter.com/) are all open source and have been around much longer.
+
+## Contributing
+
+Ideas, bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Credits
 
-The Guide draws on Brandon Sanderson's free writing lectures and his essays on magic systems. The lessons are summaries, and each one links to its source. Go and watch the originals, they're very good. The character templates use K.M. Weiland's approach to character arcs. This project isn't connected to either of them.
+The Guide's lessons are based on Brandon Sanderson's free writing lectures and essays. They're summaries, and each one links to its source. Go and watch the originals, they're very good. This project isn't connected to him.
+
+The fonts are [Inter](https://rsms.me/inter/) and [Crimson Pro](https://github.com/Fonthausen/CrimsonPro), both under the SIL Open Font License.
+
+## Licence
+
+[MIT](LICENSE). Use it, change it, share it. Whatever you write in it is yours.

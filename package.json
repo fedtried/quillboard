@@ -1,19 +1,34 @@
 {
   "name": "quillboard",
+  "version": "0.1.0",
   "private": true,
-  "version": "0.0.0",
+  "description": "A desktop app for planning and writing a novel. Everything stays on your own machine.",
+  "license": "MIT",
+  "author": "Federica Donald",
+  "homepage": "https://github.com/fedtried/quillboard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fedtried/quillboard.git"
+  },
+  "bugs": "https://github.com/fedtried/quillboard/issues",
+  "engines": {
+    "node": ">=22.12"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "app": "desktop/build-app.sh"
+    "app": "desktop/build-app.sh",
+    "test:export": "tsx scripts/export-smoke.mts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
     "@dnd-kit/utilities": "^3.2.2",
+    "@fontsource/crimson-pro": "^6.0.1",
+    "@fontsource/inter": "^6.0.1",
     "@tiptap/extension-character-count": "^3.33.0",
     "@tiptap/extension-image": "^3.33.0",
     "@tiptap/extension-link": "^3.33.0",
@@ -43,6 +58,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
     "oxlint": "^1.90.0",
+    "tsx": "^4.23.16",
     "typescript": "~7.0.2",
     "vite": "^8.3.6"
   }

@@ -33,3 +33,13 @@ console.log('--- ' + ch + ' ---\n' + (await zip.file(ch)!.async('string')).slice
 const docx = await exportDocx(book, chapters, DEFAULT_OPTIONS);
 writeFileSync('scripts/out.docx', Buffer.from(await docx.arrayBuffer()));
 console.log('docx bytes:', docx.size);
+
+// Fail loudly, so a broken export stops the build.
+const problems: string[] = [];
+if (names[0] !== 'mimetype') problems.push('mimetype must be the first file in the EPUB');
+for (const f of ['META-INF/container.xml', 'OEBPS/content.opf', 'OEBPS/nav.xhtml', 'OEBPS/toc.ncx']) if (!zip.file(f)) problems.push(`missing ${f}`);
+if (!opf.includes('Fantasy &amp; &quot;Adventure&quot; &lt;Test&gt;')) problems.push('the title is not escaped');
+for (const m of opf.matchAll(/<item [^>]*href="([^"]+)"/g)) if (!zip.file(`OEBPS/${m[1]}`)) problems.push(`listed but missing: ${m[1]}`);
+if (docx.size < 5000) problems.push('the Word file looks empty');
+if (problems.length) { console.error('FAILED\n- ' + problems.join('\n- ')); process.exit(1); }
+console.log('Export OK');

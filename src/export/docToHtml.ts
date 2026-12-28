@@ -1,5 +1,11 @@
 // ProseMirror JSON -> XHTML-safe HTML / Markdown.
 
+/** Only ordinary web and mail links are exported. A shared backup could contain a script link. */
+function safeHref(href: unknown): string {
+  const h = String(href ?? '').trim();
+  return /^(https?:|mailto:)/i.test(h) ? h : '';
+}
+
 export function esc(s: string): string {
   // Strip characters that are illegal in XML 1.0 so EPUB XHTML stays well-formed.
   // eslint-disable-next-line no-control-regex
@@ -18,7 +24,7 @@ function textHtml(n: any): string {
       case 'strike': out = `<s>${out}</s>`; break;
       case 'code': out = `<code>${out}</code>`; break;
       case 'highlight': out = `<mark>${out}</mark>`; break;
-      case 'link': out = `<a href="${esc(String(m.attrs?.href ?? ''))}">${out}</a>`; break;
+      case 'link': { const href = safeHref(m.attrs?.href); if (href) out = `<a href="${esc(href)}">${out}</a>`; break; }
     }
   }
   return out;
@@ -100,7 +106,7 @@ function inlineMd(n: any): string {
       else if (m.type === 'italic') core = `*${core}*`;
       else if (m.type === 'strike') core = `~~${core}~~`;
       else if (m.type === 'highlight') core = `==${core}==`;
-      else if (m.type === 'link') core = `[${core}](${m.attrs?.href ?? ''})`;
+      else if (m.type === 'link') { const href = safeHref(m.attrs?.href); if (href) core = `[${core}](${href})`; }
     }
     return lead + core + trail;
   }

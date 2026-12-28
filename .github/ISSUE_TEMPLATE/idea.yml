@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem is more useful than the solution, but share both if you have them.
+    validations:
+      required: true

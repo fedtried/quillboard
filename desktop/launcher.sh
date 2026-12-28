@@ -1,6 +1,6 @@
 #!/bin/bash
 # Quillboard.app: start the local server if needed, then open the app in its own Chrome window.
-RES="$(cd "$(dirname "$0")/../Resources" && pwd)"
+DATA="$HOME/Library/Application Support/Quillboard"
 URL="http://localhost:5178/"
 CHROME="/Applications/Google Chrome.app"
 alert() { /usr/bin/osascript -e "display alert \"Quillboard\" message \"$1\"" >/dev/null; }
@@ -10,7 +10,7 @@ if [ ! -d "$CHROME" ]; then
   alert "Google Chrome is needed, because that is where your books are stored."; exit 1
 fi
 if ! ready; then
-  /usr/bin/python3 "$RES/server.py" 2>"$HOME/Library/Logs/quillboard-launch.log"
+  /usr/bin/python3 "$DATA/current/server.py" 2>"$HOME/Library/Logs/quillboard-launch.log"
   for _ in $(seq 1 40); do ready && break; sleep 0.25; done
 fi
 if ! ready; then

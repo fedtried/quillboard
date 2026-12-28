@@ -2,13 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { saveAs } from 'file-saver';
-import { BookOpen, HardDrive, ChevronDown, ChevronRight, MoreHorizontal, Moon, Plus, Sun, Upload, X } from 'lucide-react';
+import { BookOpen, HardDrive, RefreshCw, ChevronDown, ChevronRight, MoreHorizontal, Moon, Plus, Sun, Upload, X } from 'lucide-react';
 import { db } from '../data/db';
 import { createBook, deleteBookForever, exportBackup, importBackup, restoreBook, trashBook, updateBook } from '../data/repo';
 import type { Book } from '../data/types';
 import { useSettings } from '../shell/useSettings';
 import { Confirm, Dropdown, Modal, toast } from '../ui';
 import { BackupModal } from '../shell/BackupModal';
+import UpdateModal, { useInstalledVersion } from '../shell/UpdateModal';
 import { backupStatus, chooseBackupFolder, initBackup, isFsAccessSupported, startBackupWatcher } from '../data/backup';
 import '../shell/backup.css';
 import './bookshelf.css';
@@ -170,6 +171,8 @@ export default function Bookshelf() {
   const [trashOpen, setTrashOpen] = useState(true);
   const importRef = useRef<HTMLInputElement>(null);
   const [backupsOpen, setBackupsOpen] = useState(false);
+  const installed = useInstalledVersion();
+  const [updatesOpen, setUpdatesOpen] = useState(false);
   const bk = backupStatus();
   const [nudgeGone, setNudgeGone] = useState(() => { try { return !!localStorage.getItem('qb-backup-nudge-dismissed'); } catch { return false; } });
   useEffect(() => { void initBackup(); startBackupWatcher(); }, []);
@@ -197,6 +200,8 @@ export default function Bookshelf() {
             {isDark ? <Sun size={17} /> : <Moon size={17} />}
           </button>
           <button className="btn" onClick={() => setBackupsOpen(true)}><HardDrive size={15} /> Backups</button>
+          {installed && <button className="btn" onClick={() => setUpdatesOpen(true)}><RefreshCw size={15} /> Updates</button>}
+          {updatesOpen && installed && <UpdateModal current={installed} onClose={() => setUpdatesOpen(false)} />}
           <button className="btn" onClick={() => importRef.current?.click()}><Upload size={15} /> Import backup</button>
           <input ref={importRef} type="file" accept=".json,application/json" hidden onChange={(e) => { doImport(e.target.files?.[0]); e.target.value = ''; }} />
           {newBtn}
