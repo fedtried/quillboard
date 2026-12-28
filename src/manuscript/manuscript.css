@@ -1,0 +1,93 @@
+/* Manuscript module styles */
+.ms-scroll { height: 100%; overflow-y: auto; position: relative; }
+.ms-toolbar {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px;
+  padding: 6px 12px; background: var(--bg); border-bottom: 1px solid var(--border); transition: opacity .2s ease;
+}
+.ms-toolbar.hidden { opacity: 0; pointer-events: none; }
+.ms-toolbar .icon-btn.on { background: var(--accent-soft); color: var(--accent); }
+.ms-toolbar .sep { width: 1px; height: 18px; background: var(--border); margin: 0 6px; }
+.ms-page { margin: 0 auto; padding: 48px 32px 160px; width: 100%; color: var(--fg); }
+.ms-num { text-align: center; font-family: var(--font-serif); font-size: 72px; line-height: 1; color: var(--fg-faint); opacity: .6; margin-bottom: 8px; }
+.ms-title, .ms-subtitle { display: block; width: 100%; text-align: center; font-family: var(--font-serif); color: var(--fg); }
+.ms-title { font-size: 2.2em; font-weight: 700; padding: 4px 0; }
+.ms-subtitle { font-size: 1.15em; font-style: italic; color: var(--fg-muted); padding: 2px 0 16px; }
+.ms-status { font-size: 12px; color: var(--fg-muted); }
+
+.ms-editor .ProseMirror { outline: none; min-height: 50vh; line-height: 1.7; }
+.ms-editor .ProseMirror p { margin: 0; text-indent: 1.5em; }
+.ms-editor .ProseMirror p:first-child,
+.ms-editor .ProseMirror h1 + p, .ms-editor .ProseMirror h2 + p, .ms-editor .ProseMirror h3 + p,
+.ms-editor .ProseMirror hr.scene-break + p,
+.ms-editor .ProseMirror blockquote + p, .ms-editor .ProseMirror ul + p, .ms-editor .ProseMirror ol + p { text-indent: 0; }
+.ms-editor .ProseMirror h1, .ms-editor .ProseMirror h2, .ms-editor .ProseMirror h3 { font-family: inherit; line-height: 1.25; margin: 1.4em 0 .6em; text-indent: 0; }
+.ms-editor .ProseMirror h1 { font-size: 1.8em; }
+.ms-editor .ProseMirror h2 { font-size: 1.4em; }
+.ms-editor .ProseMirror h3 { font-size: 1.15em; }
+.ms-editor .ProseMirror blockquote { margin: 1em 0 1em 1em; padding-left: 1em; border-left: 3px solid var(--border); color: var(--fg-muted); font-style: italic; }
+.ms-editor .ProseMirror blockquote p { text-indent: 0; }
+.ms-editor .ProseMirror ul, .ms-editor .ProseMirror ol { margin: .8em 0; padding-left: 1.6em; }
+.ms-editor .ProseMirror li p { text-indent: 0; }
+.ms-editor .ProseMirror a { color: var(--accent); text-decoration: underline; }
+.ms-editor .ProseMirror img { max-width: 100%; height: auto; display: block; margin: 1em auto; border-radius: 4px; }
+.ms-editor .ProseMirror img.ProseMirror-selectednode, .ms-editor .ProseMirror hr.scene-break.ProseMirror-selectednode { outline: 2px solid var(--accent); }
+.ms-editor .ProseMirror hr.scene-break { border: none; height: auto; margin: 1.2em 0; text-align: center; overflow: visible; }
+.ms-editor .ProseMirror hr.scene-break::before { content: '* * *'; display: block; text-align: center; letter-spacing: .4em; color: var(--fg-muted); }
+.ms-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder); color: var(--fg-faint); float: left; height: 0; pointer-events: none;
+}
+.ms-editor .ProseMirror ::selection { background: var(--accent-soft); }
+
+/* Sidebar */
+.ms-menu-fixed { position: fixed; z-index: 120; }
+.ms-sidebar-menu { max-height: 70vh; overflow-y: auto; min-width: 210px; }
+.tree-item .row-actions { opacity: 0; color: var(--sidebar-muted); width: 22px; height: 22px; display: grid; place-items: center; border-radius: 4px; }
+.tree-item:hover .row-actions, .tree-item:focus-within .row-actions { opacity: 1; }
+.tree-item .row-actions:hover { background: rgba(255,255,255,.12); color: #fff; }
+.tree-item .handle { background: none; border: none; display: grid; place-items: center; padding: 0; }
+.tree-item:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.tree-item .rename-input { flex: 1; min-width: 0; background: rgba(255,255,255,.12); border-radius: 4px; padding: 2px 6px; color: #fff; }
+.ms-drop { min-height: 8px; }
+.ms-drop.over { background: rgba(59,130,246,.15); }
+
+/* Panels */
+.ms-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.ms-stat { padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); }
+.ms-stat b { display: block; font-size: 18px; }
+.ms-stat span { font-size: 11px; color: var(--fg-muted); }
+.ms-bar { height: 8px; border-radius: 4px; background: var(--bg-sunken); overflow: hidden; margin: 4px 0 12px; }
+.ms-bar > div { height: 100%; background: var(--accent); border-radius: 4px; }
+.ms-chart { display: flex; align-items: flex-end; gap: 2px; height: 80px; margin-bottom: 16px; }
+.ms-chart > div { flex: 1; background: var(--accent); min-height: 2px; border-radius: 2px 2px 0 0; opacity: .85; }
+.ms-chart > div.zero { background: var(--border); }
+.ms-list-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.ms-list-row.link { cursor: pointer; width: 100%; text-align: left; }
+.ms-list-row.link:hover { color: var(--accent); }
+.ms-check { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 10px; }
+.ms-range { width: 100%; }
+.ms-seg { display: flex; gap: 4px; }
+.ms-seg .btn.on { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.ms-btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+
+/* Table of contents page */
+.toc-page .toc-note { color: var(--fg-muted); font-family: var(--font-ui); font-size: 13px; margin: 4px 0 28px; text-align: center; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-row { display: flex; align-items: baseline; gap: 10px; padding: 9px 4px; border-radius: 6px; color: var(--fg); }
+.toc-row:hover { background: var(--bg-sunken); }
+.toc-num { width: 28px; text-align: right; color: var(--fg-faint); font-variant-numeric: tabular-nums; }
+.toc-title { font-size: 1.05em; }
+.toc-dots { flex: 1; border-bottom: 2px dotted var(--border); transform: translateY(-4px); min-width: 20px; }
+.toc-words { font-family: var(--font-ui); font-size: 12px; color: var(--fg-muted); white-space: nowrap; }
+.toc-empty, .toc-total { text-align: center; color: var(--fg-muted); font-family: var(--font-ui); font-size: 13px; }
+.toc-time { font-family: var(--font-ui); font-size: 12px; color: var(--accent); white-space: nowrap; min-width: 74px; text-align: right; }
+.toc-total { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); }
+.toc-total-main { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; color: var(--fg-muted); }
+.toc-total-main strong { color: var(--fg); font-weight: 600; }
+.toc-speed { display: block; margin-top: 10px; font-size: 12px; color: var(--fg-faint); }
+.toc-speed select { font: inherit; color: var(--fg-muted); background: var(--bg-elev); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; }
+
+/* Front-matter pages: show them the way the exported book prints them. */
+.ms-page.kind-copyright .ms-editor .ProseMirror { font-size: .82em; line-height: 1.6; }
+.ms-page.kind-copyright .ms-editor .ProseMirror p { text-indent: 0; margin-bottom: .9em; }
+.ms-page.kind-dedication .ms-editor .ProseMirror, .ms-page.kind-epigraph .ms-editor .ProseMirror { text-align: center; font-style: italic; padding-top: 3em; }
+.ms-page.kind-dedication .ms-editor .ProseMirror p, .ms-page.kind-epigraph .ms-editor .ProseMirror p { text-indent: 0; margin-bottom: .8em; }
